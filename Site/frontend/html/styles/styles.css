@@ -1,0 +1,162 @@
+body {
+  font-family: 'Headland One', serif;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  background-color: #161616f1;
+  background: #0a0202f3 url('../resources/bg.png') center center / cover no-repeat fixed;
+  padding: 5px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.gradient_left_button {
+  width: 4px;
+  height: 20px;
+  background-color: #fffefe;
+  background: linear-gradient(90deg, rgba(39, 131, 36, 0), #d8d7d702);
+  border-top-right-radius: 3px;
+  border-bottom-right-radius: 3px;
+  margin-bottom: auto;
+  position: relative;
+  transition: transform 0.1s ease;
+}
+
+.container_under_head {
+  display: flex;
+  align-items: center;
+  position: relative;
+  border-radius: 20px 0 0 20px;
+  overflow: hidden;
+  --left-width: 0px;
+  height: calc(100vh - 15px);
+  width: 100%;
+  min-width: 400px;
+  margin-left: 5px;
+  border: 1px solid rgb(34, 34, 34);
+  backdrop-filter: blur(11px);
+  -webkit-backdrop-filter: blur(10px);
+  background: radial-gradient(circle , rgba(7, 7, 7, 0.582), rgb(0, 0, 0));
+}
+
+.content.cloud {
+  position: absolute;              
+  top: 0;
+  left: 50%;                      
+  transform: translateX(-50%);      
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;        
+  align-items: center;
+}
+
+.container_for_files {
+  height: 98.5%;
+  width: 100%;
+  position: relative;
+  margin-top: 6px;
+  margin-left: 30px;
+  margin-right: 30px;
+  box-sizing: border-box;
+  border-radius: 1px;
+  overflow: auto; 
+  padding-top: 50px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  flex-direction: column;           
+  align-items: center;              
+  justify-content: flex-start;
+  color: #161616;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color .3s;
+}
+
+.container_for_files > * {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  flex-shrink: 0;
+}
+
+.file-list {
+  display: flex;
+  font-variant-numeric: tabular-nums;
+  flex-direction: column;
+  gap: 4px;
+  user-select: none;
+}
+
+.file-item {
+  width: 100%;
+  cursor: pointer;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  box-sizing: border-box;
+  padding: 8px 8px;
+  border-radius: 1px;
+  background-color: rgba(0, 0, 0, 0.151);
+  transition: background-color 0.2s ease;
+}
+.file-item:hover {
+  background-color: rgb(73, 72, 72);
+}
+.file-item.selected {
+  background-color: rgb(53, 52, 59);
+  border-color: #814949;
+}
+
+.file-name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-size,
+.file-date {
+  white-space: nowrap;
+  font-size: 20px;
+  color: #fffefe;
+  flex-shrink: 0;
+}
+
+.selection-box {
+  position: absolute;
+
+  pointer-events: none;  
+  z-index: 10;
+  display: none;
+}
+
+.container_for_files::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.container_for_files::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.container_for_files::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 3px;
+  transition: background-color .3s;
+}
+
+.container_for_files:hover::-webkit-scrollbar-thumb,
+.container_for_files.scrolling::-webkit-scrollbar-thumb {
+  background-color: #ffffff;
+}
+
+.container_for_files:hover,
+.container_for_files.scrolling {
+  scrollbar-color: #bbbbbb transparent;
+}

@@ -1,0 +1,129 @@
+@property --gx {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 20%;
+}
+
+.container_search {
+  height: 30px;
+  width: 100%;
+  min-width: 400px;
+  max-width: 500px;
+  position: absolute;
+  top: 17px;
+  left: calc(50% + (var(--left-width, 180px) / 2));
+  transform: translateX(-50%);
+  flex-shrink: 0;
+  background: radial-gradient(circle at var(--gx) 50%, #ffffff, #ffffff);
+  animation: slideGlow 3s ease-in-out infinite alternate;
+  border-radius: 17px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  overflow: hidden;
+  transition: width 0.3s ease;
+  box-sizing: border-box;
+  padding: 1px 1px 1px 3px;
+}
+
+.container_search[hidden] {
+  display: none !important;
+}
+
+.container_search .search-extra {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1px;
+  color: #fffefe;
+  font-size: 13px;
+  min-width: 50px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  margin-left: 6px;
+  flex-shrink: 0;
+}
+
+.container_search:has(> :nth-child(2)) .search {
+  border-top-right-radius: 9px;
+  border-bottom-right-radius: 9px;
+}
+
+@keyframes slideGlow {
+  from { --gx: 15%; }
+  to   { --gx: 85%; }
+}
+
+.search {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  margin: 0;
+  background-color: #020202;
+  border-radius: 10px 4px 4px 10px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search_clickzone {
+  height: 100%;
+  width: 100%;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  color: rgb(233, 231, 231);
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 34px 0 15px;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search_clickzone::placeholder {
+  color: #6b6a6a;
+}
+
+.search_clickzone:-webkit-autofill,
+.search_clickzone:-webkit-autofill:hover,
+.search_clickzone:-webkit-autofill:focus {
+  -webkit-text-fill-color: #3d3d3d !important;
+  transition: background-color 5000s ease-in-out 0s;
+  box-shadow: inset 0 0 0px 1000px #161616 !important;
+}
+
+.search_clear {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: #8b8b8b;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1;
+}
+
+.search_clear:hover {
+  color: #ffffff;
+}
+
+.search_clear[hidden] {
+  display: none;
+}

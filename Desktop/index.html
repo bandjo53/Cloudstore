@@ -1,0 +1,58 @@
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>CloudStore</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="icon" href="Favicon5.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Headland+One&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container_head">
+    <img class="img_cloudstore" src="resources/CloudStorebyMax.png" alt="Cloud Store Logo"/>
+    <div class="head_information">
+                        <div id="search" class="search">
+                                <input type="text" placeholder="Search..." />
+                        </div>
+        </div>
+    <img class="img_settings" src="resources/Settings.png" alt="Settings Icon"/>
+  </div>
+
+  <div class="container_under_head">
+    <div class="container_left">
+      <div id="dropzone" class="dropzone">
+          <input type="file" id="fileInput" multiple style="display:none" />
+          <img class="img_iconupload" src="resources/Upload_files_icon.png" alt="Upload Icon" />
+        </div>
+
+      <div id="output"></div>
+      <div class="container_buttons">
+         <div class="container_buttons">
+          <button class="bottom" type="button" data-action="download">
+            <img class="img_button" src="resources/Download.png" alt="Download" />
+          </button>
+          <button class="bottom" type="button" data-action="rename">
+            <img class="img_button" src="resources/Rename.png" alt="Rename" />
+          </button>
+          <button class="bottom" type="button" data-action="paste">
+            <img class="img_button" src="resources/Paste.png" alt="Paste" />
+          </button>
+          <button class="bottom" type="button" data-action="copy">
+            <img class="img_button" src="resources/Copy.png" alt="Copy" />
+          </button>
+          <button class="bottom" type="button" data-action="delete">
+            <img class="img_button" src="resources/Delete.png" alt="Delete" />
+          </button>
+        </div>
+     </div>
+    </div>
+
+    <div class="container_right">
+      <div class="container_sorted_buttons"></div>
+      <div class="container_for_files"></div>
+    </div>
+  </div>
+
+  <script src="scripts.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

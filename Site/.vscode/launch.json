@@ -1,0 +1,15 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-CloudstoreSystemApplication<Cloudstore>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.site.Cloudstore.CloudstoreSystemApplication",
+            "projectName": "Cloudstore",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env",
+            "console": "externalTerminal"
+        }
+    ]
+}

@@ -1,0 +1,323 @@
+.container_left {
+  flex-direction: column;
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  align-items: start;
+  border-radius: var(--border);
+  background-color: transparent;
+  box-sizing: border-box;
+  height: calc(100vh - 10px);
+  --border: 20px;
+  --size: 30px;
+  --size-of-image: 21px;
+  --margin-left-png: 3px;
+  padding-bottom: 10px;
+  width: 140px;
+  transition: width 0.2s ease;
+  user-select: none;
+}
+
+.container_left.collapsed {
+  width: 40px;
+  --margin-left-png: 0px;
+}
+
+.container_left_up {
+  display: flex;
+  align-self: stretch;
+  position: relative;
+  flex-direction: column;
+  align-items: start;
+  box-sizing: border-box;
+  width: 100%;  
+}
+
+.container_left_middle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 90px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container_left_down {
+  flex-direction: column;
+  display: flex;
+  margin-top: auto; 
+  align-items: start;
+  align-self: stretch;   
+  width: 100%;  
+}
+
+.container_unfolder {
+  display: flex;
+  justify-content: center; 
+  gap: 6px;
+  height: 5px;
+  width: 100%;
+  background-color: transparent;
+  border: none;
+  margin-top: 5px;
+  margin-bottom: 6px;
+  border-radius: 15px;
+}
+
+.png_unfolder {
+  height: 8px;
+  width: 90px;
+  border: none;
+  cursor: pointer;
+  background: transparent url("../resources/unfolder_full.png") center / 60px 6px no-repeat;
+  opacity: 0;
+  transition: opacity 0.3s ease, background 0.2s ease, width 0.2s ease, height 0.2s ease, margin-right 0.2s ease;
+}
+@media (max-width: 900px) {
+  .png_unfolder {
+    display: none; 
+  }
+}
+
+.container_left:hover .png_unfolder {
+  opacity: 1;
+}
+
+.container_left.collapsed .png_unfolder {
+  margin-right: 4px;
+  height: 6px;
+  width: 25px;
+  background: transparent url("../resources/unfolder.png") center / 21px 21px no-repeat;
+}
+
+.container_image {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 40px;
+  min-width: 40px;
+  margin: 2px 0;
+  padding: 4px 0 4px 3px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  box-sizing: border-box;
+  position: relative;
+  transition: padding 0.3s ease, background-color 0.2s ease, justify-content 0.3s ease;
+}
+
+.container_left.collapsed .container_image {
+  justify-content: center;
+  padding-left: 0;
+}
+
+.container_image:hover:not(.active) {
+  background-color: #53535331;
+}
+
+.container_image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(146, 146, 146, 0.26);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+  border-radius: inherit;   
+  z-index: -1;             
+}
+
+.container_image.active::before {
+  opacity: 1;
+}
+
+.container_image:focus-visible {
+  outline: 2px solid #444;
+  outline-offset: -2px;
+}
+
+.txt_image {
+  min-width: 0;
+  max-width: 120px;
+  white-space: nowrap;
+  color: white;
+  margin-right: auto;
+  margin-left: 6px;
+  font-family: "Montserrat", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: max-width 0.3s ease, opacity 0.25s ease, margin-left 0.3s ease;
+}
+
+.container_left.collapsed .txt_image {
+  max-width: 0;
+  opacity: 0;
+  margin-left: 0;
+  display: none;
+}
+
+.png_search {
+  height: var(--size);
+  width:  var(--size);
+  min-height:  var(--size);
+  max-height:  var(--size);
+  min-width:  var(--size);
+  max-width:  var(--size);
+  margin-left: var(--margin-left-png);
+  border: none;
+  background: transparent url("../resources/search.png") center / var(--size-of-image) var(--size-of-image) no-repeat;
+}
+
+.png_cloud {
+  height: var(--size);
+  width:  var(--size);
+  min-height:  var(--size);
+  max-height:  var(--size);
+  min-width:  var(--size);
+  max-width:  var(--size);
+  margin-left: var(--margin-left-png);
+  border: none;
+  background: transparent url("../resources/main.png") center / var(--size-of-image) var(--size-of-image) no-repeat;
+  cursor: pointer;
+}
+
+.png_trash {
+  height: var(--size);
+  width:  var(--size);
+  min-height:  var(--size);
+  max-height:  var(--size);
+  min-width:  var(--size);
+  max-width:  var(--size);
+  margin-left: var(--margin-left-png);
+  border: none;
+  background: transparent url("../resources/trash.png") center / var(--size-of-image) var(--size-of-image) no-repeat;
+  cursor: pointer;
+}
+
+.container_upload {
+  height: 100%;
+  width: 97%;
+  min-width: 39px;
+  flex-direction: column;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+  border: 2px solid white;
+  border-radius: 10px;
+  cursor: pointer;
+  container-type: inline-size;
+  transition: background-color 0.2s ease;
+}
+
+.container_upload:hover {
+  background-color: #53535331;
+}
+
+.png_upload_arrow {
+  display: block;
+  position: relative;
+  width: 20px;
+  height: 60px;
+  margin-bottom: -1px;
+  transition: transform 0.3s ease, width 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  background: transparent url("../resources/upload_arrow_full.png") center / contain no-repeat;
+}
+
+.png_upload_arrow:hover {
+  transform: translateY(5px);
+}
+
+.png_upload_cloud_full {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 70px;
+  margin-bottom: -4px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1), height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  background: transparent url("../resources/upload_cloud_full.png") center / contain no-repeat;
+}
+
+.container_left.collapsed .png_upload_arrow {
+  width: 16px;
+  height: 50px;
+  margin-bottom: 8px;
+  background: transparent url("../resources/upload_arrow.png") center / contain no-repeat;
+}
+
+.container_left.collapsed .png_upload_arrow:hover {
+  transform: translateY(4px);
+}
+
+.container_left.collapsed .png_upload_cloud_full {
+  width: 100%;
+  height: 22px;
+  margin-bottom: -2px;
+  background: transparent url("../resources/upload_cloud.png") center / contain no-repeat;
+}
+
+.png_storage {
+  height: var(--size);
+  width:  var(--size);
+  min-height:  var(--size);
+  max-height:  var(--size);
+  min-width:  var(--size);
+  max-width:  var(--size);
+  margin-left: var(--margin-left-png);
+  background: transparent url("../resources/storage_back.png") center / var(--size-of-image) var(--size-of-image) no-repeat;
+  cursor: pointer;
+}
+
+.png_Settings {
+  height: var(--size);
+  width:  var(--size);
+  min-height:  var(--size);
+  max-height:  var(--size);
+  min-width:  var(--size);
+  max-width:  var(--size);
+  margin-left: var(--margin-left-png);
+  background: transparent url("../resources/settings.png") center / var(--size-of-image) var(--size-of-image) no-repeat;
+  cursor: pointer;
+}
+
+.png_search,
+.png_cloud, 
+.png_trash,
+.png_storage,
+.png_settings {
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  background-position: center;
+  background-size: var(--size-of-image) var(--size-of-image);
+  background-repeat: no-repeat;
+  background-color: transparent;
+  border: none;
+  transition: background-image 0.2s ease;
+}
+
+.png_search   { background-image: url("../resources/search.png"); }
+.png_cloud    { background-image: url("../resources/main.png"); }
+.png_trash    { background-image: url("../resources/trash.png"); }
+.png_storage  { background-image: url("../resources/storage_back.png"); }
+.png_settings { background-image: url("../resources/settings.png"); }
+
+.container_image.active .png_search   { background-image: url("../resources/search.png"); } 
+.container_image.active .png_cloud    { background-image: url("../resources/main_active.png"); }
+.container_image.active .png_trash    { background-image: url("../resources/trash_active.png"); }
+.container_image.active .png_storage  { background-image: url("../resources/storage_back.png"); } 
+.container_image.active .png_settings { background-image: url("../resources/settings_active.png"); }

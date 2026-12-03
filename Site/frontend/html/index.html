@@ -1,0 +1,94 @@
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>CloudStore</title>
+  <link rel="stylesheet" href="styles/styles.css"/>
+  <link rel="stylesheet" href="styles/left_container.css"/>
+  <link rel="stylesheet" href="styles/search.css"/>
+  <link rel="stylesheet" href="styles/container_preview.css"/>
+  <link rel="icon" href="Favicon5.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Headland+One&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="bg"></div>
+
+<div class="container_left">
+  <div class="container_left_up"> 
+      <button type="button" class="container_unfolder" data-value="search" aria-label="Search">
+        <span class="png_unfolder" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="container_image" data-value="search" aria-label="Search">
+        <span class="png_search" aria-hidden="true"></span>
+        <span class="txt_image">Search</span>
+      </button>
+    
+      <button type="button" class="container_image" data-value="cloud" aria-label="Cloud">
+        <span class="png_cloud" aria-hidden="true"></span>
+        <span class="txt_image">Cloud</span>
+      </button>
+    
+      <button type="button" class="container_image" data-value="trash" aria-label="Trash">
+        <span class="png_trash" aria-hidden="true"></span>
+        <span class="txt_image">Trash</span>
+      </button>
+  </div>
+
+  <div class="container_left_middle">
+    <button type="button" class="container_upload" id="uploadBtn" aria-label="Upload">
+      <span class="png_upload_arrow"></span>
+      <span class="png_upload_cloud_full"></span>
+    </button>
+    <input type="file" id="fileInput" style="display: none;" />
+  </div>
+
+  <div class="container_left_down">
+    <button type="button" class="container_image" data-value="storage" aria-label="Storage"> 
+      <span class="png_storage" aria-hidden="true"></span>
+      <span class="txt_image">Storage</span>
+    </button>
+    <button type="button" class="container_image" data-value="settings" aria-hidden="Settings">
+      <span class="png_settings" aria-hidden="true"></span>
+      <span class="txt_image">Settings</span>
+    </button>
+  </div>
+
+</div>
+
+<div class="container_under_head" id="resizable-container">  
+  <div class="gradient_left_button"></div>
+  
+  <div class="container_search">
+    <div class="search">
+      <input id="search_clickzone" class="search_clickzone" type="search" placeholder="Search your cloud..." aria-label="Search cloud" autocomplete="off">
+        <button type="button" class="search_clear" aria-label="Clear search" hidden>
+      </input>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="container_for_files"></div>
+  <div class="content cloud" data-section="cloud" hidden>
+    <div class="container_for_files"></div>
+  </div>
+  <div class="content trash" data-section="trash" hidden>...контент корзины..</div>
+</div>
+
+<div class="container_preview">
+  
+</div>
+
+  <script src="scripts/crud.js"></script>
+  <script src="scripts/autocorrect.js"></script>
+  <script src="scripts/files.js"></script>
+  <script src="scripts/left_buttons.js"></script>
+  <script src="scripts/search.js"></script>
+  
+</body>
+</html>
