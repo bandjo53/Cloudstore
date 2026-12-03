@@ -7,10 +7,24 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
+<<<<<<< HEAD
         <module name="Cloudstore" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel target="21" />
+=======
+      </profile>
+      <profile name="Annotation profile for Cloudstore" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar" />
+        </processorPath>
+        <module name="Cloudstore" />
+      </profile>
+    </annotationProcessing>
+>>>>>>> 2dc2c648c69b791b346ed1494079d32e84f6a6b9
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
